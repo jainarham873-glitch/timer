@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>HBD Kaivalya 🎉</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  background:#000;
+  color:white;
+  font-family:monospace;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  height:100vh;
+  overflow:hidden;
+}
+
+/******** BACKGROUND COLLAGE ********/
+#bg{
+  position:fixed;
+  inset:0;
+  display:none;
+  z-index:-5;
+}
+#bg img{
+  width:50%;
+  height:50%;
+  object-fit:cover;
+  position:absolute;
+  opacity:0.9;
+  animation:zoom 12s infinite alternate ease-in-out;
+}
+#bg img:nth-child(1){top:0;left:0;}
+#bg img:nth-child(2){top:0;right:0;}
+#bg img:nth-child(3){bottom:0;left:0;}
+#bg img:nth-child(4){bottom:0;right:0;}
+
+@keyframes zoom{from{transform:scale(1);}to{transform:scale(1.15);}}
+
+/******** OVERLAY ********/
+#overlay{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.55);
+  z-index:-4;
+}
+
+/******** FLOATING NAME ********/
+#floatingName{
+  display:none;
+  position:fixed;
+  top:5%;
+  width:100%;
+  text-align:center;
+  font-size:clamp(22px,6vw,50px);
+  font-weight:bold;
+  color:#ffde78;
+  text-shadow:0 0 12px #ff7adf;
+  animation:pulse 3s infinite ease-in-out;
+  z-index:10;
+}
+@keyframes pulse{
+ 0%{opacity:.5;transform:translateY(0);}
+ 50%{opacity:1;transform:translateY(-10px);}
+ 100%{opacity:.5;transform:translateY(0);}
+}
+
+/******** CARD ********/
+.container{
+  width:92%;
+  max-width:900px;
+  background:rgba(255,255,255,.09);
+  padding:20px;
+  border-radius:15px;
+  text-align:center;
+  backdrop-filter:blur(10px);
+  z-index:3;
+}
+
+/******** COUNTDOWN ********/
+h1{
+  font-size:clamp(20px,5vw,34px);
+  margin-bottom:12px;
+}
+.timer{
+  display:flex;gap:12px;justify-content:center;flex-wrap:wrap;
+}
+.box{
+  padding:14px;background:#111;border-radius:12px;min-width:90px;
+}
+.value{font-size:2.1rem;color:#ffcdfb;font-weight:bold;}
+.label{font-size:.8rem;color:#ccc;margin-top:6px;}
+#status{margin-top:10px;font-size:.9rem;color:#aaa;}
+
+/******** BIRTHDAY MODE ********/
+#birthday{display:none;}
+#birthday h2{
+  font-size:clamp(22px,5vw,40px);
+  margin-bottom:15px;
+  text-shadow:0 0 12px #ffd76a;
+}
+
+/******** TERMINAL ********/
+#terminal{
+  display:none;
+  opacity:0;
+  margin-top:12px;
+  background:black;
+  border:1px solid #2dff83;
+  border-radius:10px;
+  padding:15px;
+  box-shadow:0 0 12px rgba(0,255,120,.4);
+}
+#terminal.show{animation:glitch .5s forwards;}
+@keyframes glitch{
+ from{opacity:0;transform:translateY(20px) skewX(-10deg);}
+ to{opacity:1;transform:none;}
+}
+#termOutput{color:#72ff97;margin-bottom:10px;}
+.termRow{
+  display:flex;gap:10px;justify-content:center;
+}
+#pass{
+  width:180px;padding:10px;background:#121212;
+  border:none;border-radius:10px;color:white;
+  outline:2px solid #28ff80;
+}
+#exec{
+  padding:10px 14px;background:#ff52a3;border:none;
+  color:white;border-radius:10px;cursor:pointer;font-weight:bold;
+}
+
+/******** VAULT ********/
+#vaultWrap{
+  display:none;justify-content:center;margin-top:20px;
+}
+#vault{
+  width:200px;height:200px;border-radius:50%;
+  background:radial-gradient(circle,#f7f7f7,#999,#555);
+  box-shadow:
+    inset -6px -8px 20px rgba(0,0,0,.55),
+    inset 6px 8px 18px rgba(255,255,255,.15),
+    0 10px 40px rgba(0,0,0,.6);
+  transform:scale(0);
+  transition:1s;
+  position:relative;
+}
+#vault.open{transform:scale(1) rotate(-140deg);}
+#vault::before{
+  content:"";position:absolute;width:160px;height:160px;
+  border-radius:50%;border:7px solid #444;
+}
+#vault::after{
+  content:"";position:absolute;width:45px;height:45px;
+  border-radius:50%;background:linear-gradient(#ccc,#666);
+  box-shadow:inset -4px -5px 10px rgba(0,0,0,.5);
+}
+
+/******** SECRET MEDIA ********/
+#msg{margin-top:10px;height:20px;}
+#secret{
+  display:none;margin-top:20px;
+}
+video,audio{
+  width:100%;max-width:700px;border-radius:14px;margin-top:14px;
+}
+
+/******** FIREWORKS ********/
+canvas{
+  position:fixed;inset:0;pointer-events:none;display:none;z-index:20;
+}
+
+/******** HEART FLOAT ********/
+.heart{
+  position:fixed;bottom:-20px;
+  color:#ff72b8;font-size:22px;
+  animation:float 4s linear forwards;
+}
+@keyframes float{
+ from{opacity:1;transform:translateY(0);}
+ to{opacity:0;transform:translateY(-180px) scale(1.6);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background -->
+<div id="bg">
+  <img src="kia1.jpg"><img src="kia2.jpg">
+  <img src="kia3.jpg"><img src="kai4.jpg">
+</div>
+<div id="overlay"></div>
+
+<div id="floatingName">🎉 HAPPY BIRTHDAY KAIVALYA 🎉</div>
+
+<canvas id="fwCanvas"></canvas>
+
+<div class="container">
+
+<div id="countdown">
+  <h1>Countdown to 1 December (IST)</h1>
+  <div class="timer">
+    <div class="box"><div class="value" id="d"></div><div class="label">DAYS</div></div>
+    <div class="box"><div class="value" id="h"></div><div class="label">HOURS</div></div>
+    <div class="box"><div class="value" id="m"></div><div class="label">MIN</div></div>
+    <div class="box"><div class="value" id="s"></div><div class="label">SEC</div></div>
+  </div>
+  <div id="status"></div>
+</div>
+
+<div id="birthday">
+  <h2>🎂 Happy Birthday Kaivalya 🎂</h2>
+
+  <div id="terminal">
+    <div id="termOutput">&gt; ACCESS LOCKED — ENTER PASSWORD</div>
+    <div class="termRow">
+      <input type="password" id="pass" placeholder="Password">
+      <button id="exec">EXECUTE</button>
+    </div>
+  </div>
+
+  <div id="vaultWrap"><div id="vault"></div></div>
+  <div id="msg"></div>
+
+  <div id="secret">
+    <video id="vid" controls><source src="kia.mp4"></video>
+    <audio id="aud" controls><source src="kia.mp3"></audio>
+  </div>
+</div>
+</div>
+
+<script>
+/***** IST TIME *****/
+function IST(){return new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Kolkata"}));}
+
+/***** TARGET NEXT DATE *****/
+function getTarget(){
+  let now=IST(),year=now.getFullYear();
+  let dec1=new Date(`December 1, ${year} 00:00:00 GMT+5:30`);
+  let dec2=new Date(`December 2, ${year} 00:00:00 GMT+5:30`);
+
+  if(now>=dec1 && now<dec2){
+    setTimeout(enableBD,300);
+    return dec2;
+  }
+  if(now<dec1) return dec1;
+  return new Date(`December 1, ${year+1} 00:00:00 GMT+5:30`);
+}
+let TARGET=getTarget();
+
+/***** FIREWORKS ENGINE *****/
+const fwCanvas=document.getElementById("fwCanvas");
+const fctx=fwCanvas.getContext("2d");
+fwCanvas.width=innerWidth;fwCanvas.height=innerHeight;
+onresize=()=>{fwCanvas.width=innerWidth;fwCanvas.height=innerHeight;}
+
+let sparks=[];
+function firework(){
+ let colors=["orange","green","blue","gold","white"];
+ let x=Math.random()*innerWidth;
+ let y=Math.random()*innerHeight*.5;
+ for(let i=0;i<80;i++){
+  sparks.push({
+   x,y,
+   angle:Math.random()*360,
+   speed:Math.random()*4+2,
+   life:80,
+   color:colors[Math.floor(Math.random()*colors.length)]
+  });
+ }
+}
+function animateFW(){
+ fctx.clearRect(0,0,innerWidth,innerHeight);
+ sparks.forEach((p,i)=>{
+  p.x+=Math.cos(p.angle)*p.speed;
+  p.y+=Math.sin(p.angle)*p.speed;
+  p.life--;
+  fctx.fillStyle=p.color;
+  fctx.fillRect(p.x,p.y,3,3);
+  if(p.life<=0) sparks.splice(i,1);
+ });
+ requestAnimationFrame(animateFW);
+}
+animateFW();
+
+/***** HEART PARTICLES *****/
+function heart(){
+ let h=document.createElement("div");
+ h.className="heart";
+ h.textContent="❤️";
+ h.style.left=Math.random()*innerWidth+"px";
+ document.body.appendChild(h);
+ setTimeout(()=>h.remove(),4000);
+}
+
+/***** ELEMENTS *****/
+const d=document.getElementById("d"),
+h=document.getElementById("h"),
+m=document.getElementById("m"),
+s=document.getElementById("s"),
+status=document.getElementById("status"),
+countdown=document.getElementById("countdown"),
+birthday=document.getElementById("birthday"),
+terminal=document.getElementById("terminal"),
+vault=document.getElementById("vault"),
+vaultWrap=document.getElementById("vaultWrap"),
+secret=document.getElementById("secret"),
+msg=document.getElementById("msg");
+
+/***** ENABLE BIRTHDAY MODE *****/
+function enableBD(){
+ countdown.style.display="none";
+ birthday.style.display="block";
+ document.getElementById("bg").style.display="block";
+ document.getElementById("overlay").style.display="block";
+ document.getElementById("floatingName").style.display="block";
+ terminal.style.display="block";
+ terminal.classList.add("show");
+}
+
+/***** PREVIEW MODE (SHIFT+A) *****/
+document.addEventListener("keydown",e=>{
+ if(e.shiftKey && e.key.toLowerCase()==="a" && IST()<new Date(`December 2, ${TARGET.getFullYear()} 00:00:00 GMT+5:30`)){
+   enableBD();
+ }
+});
+
+/***** PASSWORD CHECK *****/
+function unlock(){
+ if(pass.value.toLowerCase()==="ok"){
+   msg.textContent="ACCESS GRANTED ✓";
+   vaultWrap.style.display="flex";
+   setTimeout(()=>vault.style.transform="scale(1)",100);
+   setTimeout(()=>{
+     vault.classList.add("open");
+     fwCanvas.style.display="block";
+     setInterval(firework,1200);
+     setInterval(heart,900);
+     setTimeout(()=>{
+       secret.style.display="block";
+       vid.play().catch(()=>{});
+       aud.play().catch(()=>{});
+     },1500);
+   },500);
+ } else msg.textContent="❌ Incorrect";
+}
+exec.onclick=unlock;
+pass.addEventListener("keypress",e=>{if(e.key==="Enter")unlock();});
+
+/***** TIMER LOOP *****/
+setInterval(()=>{
+ let now=IST(),diff=TARGET-now;
+
+ /* If today is December 1 entire day → unlock */
+ if(now.toDateString().includes("Dec 1") && secret.style.display==="none"){
+   enableBD();
+ }
+
+ if(diff<=0) return;
+
+ let sLeft=Math.floor(diff/1000);
+ d.textContent=Math.floor(sLeft/86400);
+ h.textContent=String(Math.floor((sLeft%86400)/3600)).padStart(2,"0");
+ m.textContent=String(Math.floor((sLeft%3600)/60)).padStart(2,"0");
+ s.textContent=String(sLeft%60).padStart(2,"0");
+ status.textContent="IST: "+now.toLocaleString();
+},1000);
+</script>
+</body>
+</html>
